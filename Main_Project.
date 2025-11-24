@@ -1,0 +1,124 @@
+import java.util.*;
+public class PO12AQ1 
+{
+ public static void main(String [] args)
+  {
+    Scanner keyboardIn = new Scanner(System.in);
+
+    boolean found = false;
+    boolean running = true;
+    int choice = 0;
+    int target_year;
+    int yearIn;
+    String titleIn;
+    String genreIn;
+    String target_film;
+    String removefilm = "";
+    String find_portion;
+
+    ArrayList <Film> films = new ArrayList <Film> ();
+
+    while (running) 
+    {
+      System.out.println("\nFilm Menu:");
+      System.out.println("1. Add a film");
+      System.out.println("2. View all films");
+      System.out.println("3. Search for film by name");
+      System.out.println("4. Display all film(s) released before a particular year");
+      System.out.println("5. Remove a film");
+      System.out.println("6. Find most recent film");
+      System.out.println("7. Display all films with a particular word in the title");
+      System.out.println("0. Exit");
+      System.out.print("Enter your choice: ");
+      choice = keyboardIn.nextInt();
+
+      switch (choice) 
+      {
+        case 1:
+          System.out.print("Enter film name: ");
+          titleIn = keyboardIn.next();
+          System.out.print("Enter film year: ");
+          yearIn = keyboardIn.nextInt();
+          System.out.print("Enter film genre: ");
+          genreIn = keyboardIn.next();
+          films.add(new Film(titleIn, yearIn, genreIn));
+          break;
+
+        case 2:
+          System.out.println("\t\t\t-- Movies --");
+          for (Film f : films) 
+          {
+            System.out.print(f + "\n");
+          }
+          break;
+
+        case 3:
+          System.out.print("Enter film name to find: ");
+          target_film = keyboardIn.next();
+
+          for (Film f : films) 
+          {
+            if (f.getTitle().equals(target_film)) 
+            {
+              System.out.print(f.toString() + "\n");
+              found = true;
+              break;
+            }
+          }
+          if (!found) System.out.print("no match found");
+          break;
+
+        case 4:
+          System.out.print("Enter year to find films released before: ");
+          target_year = keyboardIn.nextInt();
+          for (Film f : films) 
+          {
+            if (f.getYear() <= target_year) 
+            {
+              System.out.println(f.toString());
+              found = true;
+            }
+          }
+          if (!found) 
+          {
+            System.out.println("No films released before " + target_year);
+          }
+          break;
+
+## Case 5 Missing (For Now)
+
+        case 6:
+          Film lastFilm = films.get(films.size() - 1);
+          System.out.println("Last film: " + lastFilm.toString());
+          ;
+          break;
+
+        case 7:
+          System.out.print("Enter word to find in movie title: ");
+          find_portion = keyboardIn.next();
+
+          for (Film f : films) 
+          {
+            if (f.getTitle().contains(find_portion)) 
+            {
+              System.out.println(f.toString());
+              found = true;
+            }
+          }
+          if (!found) 
+          {
+            System.out.println("No films found with: " + find_portion +" in the title.");
+          }
+          break;
+
+        case 0:
+          running = false;
+          System.out.println("Thank you for useing the our film menu!");
+          break;
+
+        default:
+          System.out.println("Invalid option.");
+      }
+    }
+  }
+}
